@@ -359,6 +359,35 @@
     /* Experience cards: fit longer titles/text */
     .section5 .project__title { font-size: 1.15rem !important; line-height: 1.35 !important; }
     .section5 .project__txt { font-size: 0.9rem !important; line-height: 1.6 !important; }
+
+    /* Notes: dropdowns, show-more button, tag wrapping */
+    .notes-selects { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .notes-selects select {
+      padding: 8px 16px;
+      border: 2px solid #34A853;
+      border-radius: 20px;
+      background: #fff;
+      color: #34A853;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      cursor: pointer;
+    }
+    .notes-more { display: flex; justify-content: center; margin: 35px 0 10px; }
+    .notes-more button {
+      padding: 11px 34px;
+      border: 0;
+      border-radius: 30px;
+      background: #34A853;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .notes-more button:hover { background: #7FBC00; transform: translateY(-2px); }
+    .section6 .card .tags { display: flex !important; flex-wrap: wrap !important; gap: 5px !important; }
+    .section6 .card .tag { white-space: nowrap; }
   </style>
 </head>
 
@@ -661,9 +690,14 @@
     <div class="notes-toolbar">
       <input type="search" id="notes-search" placeholder="Search notes by title or topic..." aria-label="Search notes">
       <div class="notes-filters" id="notes-filters"></div>
+      <div class="notes-selects">
+        <select id="notes-type" aria-label="Filter by type"></select>
+        <select id="notes-year" aria-label="Filter by year"></select>
+      </div>
       <p class="notes-count" id="notes-count"></p>
     </div>
     <div class="cards-wrapper" id="notes-grid"></div>
+    <div class="notes-more"><button type="button" id="notes-more">Show more</button></div>
   </div>
 
   <div class="section7" id="contact">
@@ -786,20 +820,39 @@
   <script src="assets/js/section7.js"></script>
   <script src="assets/js/notes.js"></script>
   <script>
-    // Builds the study-material cards from NOTES (assets/js/notes.js) with search + subject filter
+    // Study material: search + subject chips + type/year dropdowns + "Show more" paging
     (function () {
+      var PAGE = 8; // cards shown at first, and added per click of "Show more"
       var grid = document.getElementById('notes-grid');
       var box = document.getElementById('notes-search');
       var bar = document.getElementById('notes-filters');
       var count = document.getElementById('notes-count');
+      var typeSel = document.getElementById('notes-type');
+      var yearSel = document.getElementById('notes-year');
+      var moreBtn = document.getElementById('notes-more');
       if (!grid || typeof NOTES === 'undefined') return;
 
-      var active = 'All';
-      var subjects = ['All'];
+      var active = 'All', shown = PAGE;
+      var subjects = ['All'], types = [], years = [];
+
       NOTES.forEach(function (n) {
         n.subject = n.subject || (n.tags && n.tags[0]) || 'General';
+        n.year = String(n.year || ((n.tags || []).filter(function (t) { return /^(19|20)\d\d$/.test(t); })[0]) || ((n.title || '').match(/(19|20)\d\d/) || [''])[0]);
         if (subjects.indexOf(n.subject) < 0) subjects.push(n.subject);
+        if (n.type && types.indexOf(n.type) < 0) types.push(n.type);
+        if (n.year && years.indexOf(n.year) < 0) years.push(n.year);
       });
+      years.sort().reverse();
+
+      function fillSelect(sel, label, items) {
+        if (!items.length) { sel.style.display = 'none'; return; }
+        sel.innerHTML = '<option value="">' + label + '</option>';
+        items.forEach(function (v) {
+          var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o);
+        });
+      }
+      fillSelect(typeSel, 'All types', types);
+      fillSelect(yearSel, 'All years', years);
 
       function card(n) {
         var wrap = document.createElement('div');
@@ -827,17 +880,24 @@
       function render() {
         var q = box.value.trim().toLowerCase();
         var list = NOTES.filter(function (n) {
-          var text = (n.title + ' ' + (n.desc || '') + ' ' + (n.tags || []).join(' ') + ' ' + n.subject).toLowerCase();
-          return (active === 'All' || n.subject === active) && text.indexOf(q) > -1;
+          var text = (n.title + ' ' + (n.desc || '') + ' ' + (n.tags || []).join(' ') + ' ' + n.subject + ' ' + n.year).toLowerCase();
+          return (active === 'All' || n.subject === active) &&
+                 (!typeSel.value || n.type === typeSel.value) &&
+                 (!yearSel.value || n.year === yearSel.value) &&
+                 text.indexOf(q) > -1;
         });
         grid.innerHTML = '';
         if (!list.length) {
           grid.innerHTML = '<p style="text-align:center;grid-column:1/-1">No notes found.</p>';
         } else {
-          list.forEach(function (n) { grid.appendChild(card(n)); });
+          list.slice(0, shown).forEach(function (n) { grid.appendChild(card(n)); });
         }
-        count.textContent = list.length + (list.length === 1 ? ' note' : ' notes');
+        var visible = Math.min(shown, list.length);
+        count.textContent = list.length ? 'Showing ' + visible + ' of ' + list.length + (list.length === 1 ? ' note' : ' notes') : '';
+        moreBtn.parentNode.style.display = list.length > shown ? 'flex' : 'none';
       }
+
+      function reset() { shown = PAGE; render(); }
 
       subjects.forEach(function (s) {
         var b = document.createElement('button');
@@ -848,11 +908,14 @@
           active = s;
           Array.prototype.forEach.call(bar.children, function (x) { x.classList.remove('active'); });
           b.classList.add('active');
-          render();
+          reset();
         });
         bar.appendChild(b);
       });
-      box.addEventListener('input', render);
+      box.addEventListener('input', reset);
+      typeSel.addEventListener('change', reset);
+      yearSel.addEventListener('change', reset);
+      moreBtn.addEventListener('click', function () { shown += PAGE; render(); });
       render();
     })();
   </script>
