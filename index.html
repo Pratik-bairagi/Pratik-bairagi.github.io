@@ -405,14 +405,15 @@
     .achievements .achv_text { display: inline-block; padding-bottom: 8px; border-bottom: 5px solid currentColor; text-align: center; }
 
     .achv_grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      display: flex; flex-wrap: wrap; justify-content: center;
       gap: 50px 28px;
-      max-width: 1150px;
+      max-width: 1250px;
       margin: 0 auto;
     }
-    @media (max-width: 1000px) { .achv_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .achv_grid { grid-template-columns: minmax(0, 1fr); } }
+    .achv_badge { flex: 0 0 calc((100% - 4 * 28px) / 5); min-width: 0; }
+    @media (max-width: 1100px) { .achv_badge { flex-basis: calc((100% - 2 * 28px) / 3); } }
+    @media (max-width: 700px) { .achv_badge { flex-basis: calc((100% - 28px) / 2); } }
+    @media (max-width: 480px) { .achv_badge { flex-basis: 100%; } }
 
     .achv_badge { text-align: center; font-family: 'Poppins', sans-serif; }
     .badge_float { animation: achvFloat 4s ease-in-out infinite; animation-delay: var(--d); }
@@ -783,6 +784,14 @@
           <div class="badge_medal"><div class="badge_core"><i class="fas fa-id-card" aria-hidden="true"></i></div></div>
           <div class="badge_ribbon">Vidwan Profile</div>
           <p>Registered in Vidwan, the national database of academicians and researchers maintained by INFLIBNET and the Ministry of Education.</p>
+        </div>
+      </div>
+
+      <div class="achv_badge" style="--c:#8E44AD;--d:1.6s" data-aos="zoom-in" data-aos-delay="600" data-aos-once="true">
+        <div class="badge_float">
+          <div class="badge_medal"><div class="badge_core"><i class="fas fa-book-open" aria-hidden="true"></i></div></div>
+          <div class="badge_ribbon">Published Author</div>
+          <p>Author of books sold internationally, including the 8085 Microprocessor Lab Manual (ISBN-13: 979-8196613135).</p>
         </div>
       </div>
 
