@@ -4,6 +4,7 @@
 //         file (path to PDF or any link), image (optional card background image URL).
 // SAMPLE entries below - replace them with your real notes.
 const NOTES = [
+  { title: "BCA 1st Time Table", type: "Time Table", desc: "Examination Timetable 2026-27 for BCA 1st Sem", tags: ["BCA", "C Programming", "2026", "PDF"], file: "assets/notes/TIME TABLE OF B.C.A. (CBCS) IST SEMESTER EXAMINATION 2027.pdf" },
   { title: "C PROGRAMMING 2026", subject: "C Programming", type: "Previous Year Paper", desc: "C Programming Notes for BCA 1", tags: ["BCA", "C Programming", "2026", "PDF"], file: "assets/notes/MLSU BCA 1 C PROGRAMMING 2026.pdf" },
   { title: "DBMS 2026", subject: "DBMS", type: "Previous Year Paper", desc: "Database Management System Notes", tags: ["BCA", "DBMS", "2026", "PDF"], file: "assets/notes/MLSU BCA 1 DBMS 2026.pdf" },
   { title: "ITPC 2026", subject: "ITPC", type: "Previous Year Paper", desc: "ITPC Notes for BCA 1", tags: ["BCA", "ITPC", "2026", "PDF"], file: "assets/notes/MLSU BCA 1 ITPC 2026.pdf" },
