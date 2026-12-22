@@ -494,6 +494,11 @@
     }
     #back_to_top.show { opacity: 1; visibility: visible; transform: translateY(0); }
     #back_to_top:hover { background: #7FBC00; }
+
+    /* Hero buttons strip (sits below the hero, outside the title block) */
+    .hero_cta_bar { display: flex; justify-content: center; padding: 10px 20px 20px; }
+    .hero_cta_bar .hero_cta { justify-content: center; margin-top: 0; }
+    .hero_cta_bar .hero_cta a { display: inline-block; height: auto; width: auto; line-height: 1.4; }
   </style>
 </head>
 
@@ -512,10 +517,6 @@
           <div class="text_bottom">
             <div><span class="text-bounce">I'm an Educator <i class="fas fa-code" aria-hidden="true"></i></span></div>
           </div>
-          <div class="hero_cta">
-            <a href="#blogs" class="cta_main">Browse Study Material</a>
-            <a href="assets/Resume.pdf" class="cta_alt" target="_blank" download>Download Resume</a>
-          </div>
         </div>
       
       <div class="boxes"> 
@@ -533,6 +534,13 @@
         <rect class="bounce-in-bottom box-bounce" x="307.5" y="0.5" width="119" height="92" rx="9.5" stroke="#C4C4C4" />
       </svg></div>
     </div>
+
+  <div class="hero_cta_bar">
+    <div class="hero_cta">
+      <a href="#blogs" class="cta_main">Browse Study Material</a>
+      <a href="assets/Resume.pdf" class="cta_alt" target="_blank" download>Download Resume</a>
+    </div>
+  </div>
 
   <div class="section2" data-aos="fade" data-aos-once="true" data-aos-offset="250">
     <div class="content2">
