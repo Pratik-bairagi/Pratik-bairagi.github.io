@@ -28,7 +28,7 @@ document.querySelector('.content').style.color = colors[Math.floor(Math.random()
 
 // Phone cloud
 TagCloud('.content_phone', subjectTags, {
-  radius: 210,
+  radius: Math.min(210, Math.floor(window.innerWidth / 2) - 25),
   maxSpeed: 'fast',
   initSpeed: 'fast',
   direction: 135,
