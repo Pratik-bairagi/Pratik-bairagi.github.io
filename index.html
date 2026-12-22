@@ -16,7 +16,7 @@
   <link rel="shortcut icon" href="assets/images/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/fontawesome.min.css">
-  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@3.0.0-beta.6/dist/aos.css">
   
   <link rel="stylesheet" href="assets/css/cursor.css">
   <link rel="stylesheet" href="assets/css/navbar.css">
@@ -33,6 +33,18 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   
   <title>Pratik Bairagi - Portfolio</title>
+  <meta name="description" content="Pratik Bairagi - Assistant Professor of Computer Science. Free notes and previous year papers for BCA students, plus teaching experience, publications and achievements.">
+  <link rel="canonical" href="https://pratik-bairagi.github.io/Pratik-bairagi/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pratik Bairagi">
+  <meta property="og:title" content="Pratik Bairagi | Assistant Professor and Study Material">
+  <meta property="og:description" content="Free notes and previous year papers for BCA students, from Assistant Professor Pratik Bairagi.">
+  <meta property="og:url" content="https://pratik-bairagi.github.io/Pratik-bairagi/">
+  <meta property="og:image" content="https://pratik-bairagi.github.io/Pratik-bairagi/assets/images/asmit.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pratik Bairagi | Assistant Professor and Study Material">
+  <meta name="twitter:description" content="Free notes and previous year papers for BCA students.">
+  <meta name="twitter:image" content="https://pratik-bairagi.github.io/Pratik-bairagi/assets/images/asmit.png">
 
   <style>
     /* Smooth scrolling between sections (single page) */
@@ -459,6 +471,29 @@
     @media (prefers-reduced-motion: reduce) {
       .badge_float, .badge_medal::before { animation: none; }
     }
+
+    /* Hero buttons + back-to-top */
+    .hero_cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+    .hero_cta a {
+      padding: 12px 28px; border-radius: 30px; border: 2px solid #34A853;
+      font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; transition: background .2s, color .2s, transform .2s;
+    }
+    .hero_cta .cta_main { background: #34A853; color: #fff; }
+    .hero_cta .cta_main:hover { background: #7FBC00; border-color: #7FBC00; transform: translateY(-2px); }
+    .hero_cta .cta_alt { background: #fff; color: #34A853; }
+    .hero_cta .cta_alt:hover { background: #34A853; color: #fff; transform: translateY(-2px); }
+
+    #back_to_top {
+      position: fixed; right: 22px; bottom: 22px; z-index: 50;
+      width: 46px; height: 46px; border: 0; border-radius: 50%;
+      background: #34A853; color: #fff; font-size: 1.1rem; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .25);
+      opacity: 0; visibility: hidden; transform: translateY(10px);
+      transition: opacity .3s, transform .3s, visibility .3s, background .2s;
+    }
+    #back_to_top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    #back_to_top:hover { background: #7FBC00; }
   </style>
 </head>
 
@@ -476,6 +511,10 @@
           </div>
           <div class="text_bottom">
             <div><span class="text-bounce">I'm an Educator <i class="fas fa-code" aria-hidden="true"></i></span></div>
+          </div>
+          <div class="hero_cta">
+            <a href="#blogs" class="cta_main">Browse Study Material</a>
+            <a href="assets/Resume.pdf" class="cta_alt" target="_blank" download>Download Resume</a>
           </div>
         </div>
       
@@ -636,7 +675,7 @@
                   Taught core Computer Science subjects across B.Tech, M.Tech, MCA, BCA, M.Sc., and B.Sc. programs, mentoring students through practical labs, software projects, and exam preparation.
                 </p>
                 <div class="project__img">
-                  <img src="assets/images/mewar.png" alt="Assistant Professor - Mewar University NAAC 'A' Grade">
+                  <img loading="lazy" decoding="async" src="assets/images/mewar.png" alt="Assistant Professor - Mewar University NAAC 'A' Grade">
                 </div>
               </div>
             </div>
@@ -650,7 +689,7 @@
                   Empowering rural-area BCA, MCA, and B.Sc. students with accessible Computer Science lectures and practical coding labs, while serving as SWAYAM-NPTEL SPOC (LC 7724), NDLI Club Coordinator, and institutional Website Administrator.
                 </p>
                 <div class="project__img">
-                  <img src="assets/images/rnt.jpg" alt="Assistant Professor - RNT Group of Colleges AICTE Approved">
+                  <img loading="lazy" decoding="async" src="assets/images/rnt.jpg" alt="Assistant Professor - RNT Group of Colleges AICTE Approved">
                 </div>
               </div>
             </div>
@@ -664,7 +703,7 @@
                   Spearheaded institutional adoption of SWAYAM-NPTEL courses, organizing campus awareness drives and guiding students and faculty through national certification programs.
                 </p>
                 <div class="project__img">
-                  <img src="assets/images/NPTEL.jpg" alt="SPOC - NPTEL, LC ID 7724 RNT PG College">
+                  <img loading="lazy" decoding="async" src="assets/images/NPTEL.jpg" alt="SPOC - NPTEL, LC ID 7724 RNT PG College">
                 </div>
               </div>
             </div>
@@ -678,7 +717,7 @@
                   Bairagi, P. (2025). Quantum Superposition and Advaita Vedanta: Bridging Quantum Computing with Non-Dual Indian Philosophy. International Journal of Progressive Research in Engineering Management and Science (IJPREMS), Vol. 05, Issue 06
                 </p>
                 <div class="project__img">
-                  <img src="assets/images/IJPREMS.png" alt="Publication: DOI: 10.58257/IJPREMS42668 Impact Factor: 7.001">
+                  <img loading="lazy" decoding="async" src="assets/images/IJPREMS.png" alt="Publication: DOI: 10.58257/IJPREMS42668 Impact Factor: 7.001">
                 </div>
               </div>
             </div>
@@ -692,7 +731,7 @@
                   Master the 8085 Microprocessor with Hands-On Assembly Language Programming! Bridging the gap between theoretical computer architecture and practical execution.
                 </p>
                 <div class="project__img">
-                  <img src="assets/images/8085 Book.png" alt="Publication: 8085 Microprocessor Lab Manual ISBN-13: 979-8196613135">
+                  <img loading="lazy" decoding="async" src="assets/images/8085 Book.png" alt="Publication: 8085 Microprocessor Lab Manual ISBN-13: 979-8196613135">
                 </div>
               </div>
             </div>
@@ -837,26 +876,6 @@
           
           <div class="contact-info-item" data-aos="fade-right" data-aos-once="true">
             <div class="contact-info-icon">
-              <i class="fas fa-home"></i>
-            </div>
-            <div class="contact-info-content">
-              <h4>Address</h4>
-              <p>04 Behind the post office,<br> Gangrar (32901),Chittorgarh,<br>Rajasthan, India</p>
-            </div>
-          </div>
-          
-          <div class="contact-info-item" data-aos="fade-right" data-aos-once="true">
-            <div class="contact-info-icon">
-              <i class="fas fa-phone"></i>
-            </div>
-            <div class="contact-info-content">
-              <h4>Phone</h4>
-              <p>+91 9057613239</p>
-            </div>
-          </div>
-          
-          <div class="contact-info-item" data-aos="fade-right" data-aos-once="true">
-            <div class="contact-info-icon">
               <i class="fas fa-envelope"></i>
             </div>
             <div class="contact-info-content">
@@ -927,8 +946,8 @@
   </footer>
 
   <script src="assets/js/TagCloud.min.js"></script>
-  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-  <script src="https://unpkg.com/swiper/swiper-bundle.js"></script>
+  <script src="https://unpkg.com/aos@3.0.0-beta.6/dist/aos.js"></script>
+  <script src="https://unpkg.com/swiper@11.1.14/swiper-bundle.js"></script>
   <script src="assets/js/cursor.js"></script>
   <script src="assets/js/nav.js"></script>
   <script src="assets/js/section1.js"></script>
@@ -1027,6 +1046,18 @@
       yearSel.addEventListener('change', reset);
       moreBtn.addEventListener('click', function () { shown += PAGE; render(); });
       render();
+    })();
+  </script>
+  <button id="back_to_top" type="button" aria-label="Back to top" title="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+  <script>
+    (function () {
+      var b = document.getElementById('back_to_top');
+      window.addEventListener('scroll', function () {
+        b.classList.toggle('show', window.scrollY > 500);
+      });
+      b.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     })();
   </script>
 </body>
