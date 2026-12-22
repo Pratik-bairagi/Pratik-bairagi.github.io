@@ -749,6 +749,28 @@
     </svg>
   </div>
 
+  <div class="section6" id="blogs">
+  
+    <div data-aos="fade-right" data-aos-duration="700" data-aos-once="true" class="blogs">
+      <span class="text-wrapper">
+        <span class="line line1"></span>
+        <span class="letters">Study Material</span>
+      </span>
+    </div>
+
+    <div class="notes-toolbar">
+      <input type="search" id="notes-search" placeholder="Search notes by title or topic..." aria-label="Search notes">
+      <div class="notes-selects">
+        <select id="notes-subject" aria-label="Filter by subject"></select>
+        <select id="notes-type" aria-label="Filter by type"></select>
+        <select id="notes-year" aria-label="Filter by year"></select>
+      </div>
+      <p class="notes-count" id="notes-count"></p>
+    </div>
+    <div class="cards-wrapper" id="notes-grid"></div>
+    <div class="notes-more"><button type="button" id="notes-more">Show more</button></div>
+  </div>
+
   <div class="achievements" id="achievements">
     <div class="achievements_title" data-aos="fade-right" data-aos-once="true">
       <span class="achv_text">Achievements</span>
@@ -796,28 +818,6 @@
       </div>
 
     </div>
-  </div>
-
-  <div class="section6" id="blogs">
-  
-    <div data-aos="fade-right" data-aos-duration="700" data-aos-once="true" class="blogs">
-      <span class="text-wrapper">
-        <span class="line line1"></span>
-        <span class="letters">Study Material</span>
-      </span>
-    </div>
-
-    <div class="notes-toolbar">
-      <input type="search" id="notes-search" placeholder="Search notes by title or topic..." aria-label="Search notes">
-      <div class="notes-filters" id="notes-filters"></div>
-      <div class="notes-selects">
-        <select id="notes-type" aria-label="Filter by type"></select>
-        <select id="notes-year" aria-label="Filter by year"></select>
-      </div>
-      <p class="notes-count" id="notes-count"></p>
-    </div>
-    <div class="cards-wrapper" id="notes-grid"></div>
-    <div class="notes-more"><button type="button" id="notes-more">Show more</button></div>
   </div>
 
   <div class="section7" id="contact">
@@ -942,18 +942,18 @@
   <script>
     // Study material: search + subject chips + type/year dropdowns + "Show more" paging
     (function () {
-      var PAGE = 8; // cards shown at first, and added per click of "Show more"
+      var PAGE = 4; // cards shown at first, and added per click of "Show more"
       var grid = document.getElementById('notes-grid');
       var box = document.getElementById('notes-search');
-      var bar = document.getElementById('notes-filters');
+      var subjSel = document.getElementById('notes-subject');
       var count = document.getElementById('notes-count');
       var typeSel = document.getElementById('notes-type');
       var yearSel = document.getElementById('notes-year');
       var moreBtn = document.getElementById('notes-more');
       if (!grid || typeof NOTES === 'undefined') return;
 
-      var active = 'All', shown = PAGE;
-      var subjects = ['All'], types = [], years = [];
+      var shown = PAGE;
+      var subjects = [], types = [], years = [];
 
       NOTES.forEach(function (n) {
         n.subject = n.subject || (n.tags && n.tags[0]) || 'General';
@@ -963,6 +963,7 @@
         if (n.year && years.indexOf(n.year) < 0) years.push(n.year);
       });
       years.sort().reverse();
+      subjects.sort();
 
       function fillSelect(sel, label, items) {
         if (!items.length) { sel.style.display = 'none'; return; }
@@ -971,6 +972,7 @@
           var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o);
         });
       }
+      fillSelect(subjSel, 'All subjects', subjects);
       fillSelect(typeSel, 'All types', types);
       fillSelect(yearSel, 'All years', years);
 
@@ -983,7 +985,7 @@
         a.target = '_blank';
         if (n.file && n.file.indexOf('http') !== 0) a.setAttribute('download', '');
         if (n.image) a.style.setProperty('--bg-img', "url('" + n.image + "')");
-        else a.classList.add('no-img', 'c' + ((subjects.indexOf(n.subject) - 1) % 4));
+        else a.classList.add('no-img', 'c' + (subjects.indexOf(n.subject) % 4));
         var inner = document.createElement('div');
         var h = document.createElement('h1'); h.textContent = n.title;
         var p = document.createElement('p'); p.textContent = n.desc || '';
@@ -1001,7 +1003,7 @@
         var q = box.value.trim().toLowerCase();
         var list = NOTES.filter(function (n) {
           var text = (n.title + ' ' + (n.desc || '') + ' ' + (n.tags || []).join(' ') + ' ' + n.subject + ' ' + n.year).toLowerCase();
-          return (active === 'All' || n.subject === active) &&
+          return (!subjSel.value || n.subject === subjSel.value) &&
                  (!typeSel.value || n.type === typeSel.value) &&
                  (!yearSel.value || n.year === yearSel.value) &&
                  text.indexOf(q) > -1;
@@ -1019,20 +1021,8 @@
 
       function reset() { shown = PAGE; render(); }
 
-      subjects.forEach(function (s) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = s;
-        if (s === 'All') b.className = 'active';
-        b.addEventListener('click', function () {
-          active = s;
-          Array.prototype.forEach.call(bar.children, function (x) { x.classList.remove('active'); });
-          b.classList.add('active');
-          reset();
-        });
-        bar.appendChild(b);
-      });
       box.addEventListener('input', reset);
+      subjSel.addEventListener('change', reset);
       typeSel.addEventListener('change', reset);
       yearSel.addEventListener('change', reset);
       moreBtn.addEventListener('click', function () { shown += PAGE; render(); });
