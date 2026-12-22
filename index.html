@@ -518,6 +518,51 @@
     .contact_buttons .btn_mail { background: #4285F4; }
     .contact_buttons .btn_wa { background: #25D366; }
     .contact_buttons .btn_map { background: #EA4335; }
+
+    /* ===== MOBILE FIXES (phones and small tablets) ===== */
+    @media (max-width: 768px) {
+      html, body { overflow-x: hidden; }
+
+      /* About me + skills paragraphs: readable, no stretched justify gaps */
+      .section3, .section4 { padding-left: 20px !important; padding-right: 20px !important; box-sizing: border-box; }
+      .para_aboutme, .para_myskills { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      .para_aboutme p.description,
+      .para_aboutme p.description_phone,
+      .para_myskills p.description_skills {
+        text-align: left !important;
+        margin-right: 0 !important;
+        font-size: 15px !important;
+        line-height: 1.75 !important;
+        word-break: normal;
+        overflow-wrap: break-word;
+      }
+      .para_aboutme p.hello { font-size: 1.7rem !important; }
+      .content_phone { max-width: 100% !important; overflow: hidden; }
+
+      /* Section headings sized for small screens */
+      .aboutme .letters, .myskills .letters, .blogs .letters,
+      .contactme_title .letters, .section5 .mywork {
+        font-size: clamp(1.7rem, 7vw, 2.3rem) !important;
+      }
+
+      /* Hero buttons stack */
+      .hero_cta_bar { padding-bottom: 40px !important; }
+      .hero_cta_bar .hero_cta { flex-direction: column; width: 100%; max-width: 320px; }
+      .hero_cta_bar .hero_cta a { width: 100%; text-align: center; box-sizing: border-box; }
+
+      /* Study material filters */
+      .notes-selects { flex-direction: column; width: 100%; align-items: center; }
+      .notes-selects select { width: 100%; max-width: 320px; }
+
+      /* Contact */
+      .contact_buttons { align-items: stretch; }
+      .contact_buttons a { min-width: 0; width: 100%; justify-content: center; box-sizing: border-box; }
+      .section7 { padding-left: 15px; padding-right: 15px; box-sizing: border-box; }
+
+      /* Achievements */
+      .achievements { padding: 30px 15px 60px; }
+      .achv_badge p { font-size: .9rem; }
+    }
   </style>
 </head>
 
