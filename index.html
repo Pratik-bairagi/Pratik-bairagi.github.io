@@ -40,11 +40,11 @@
   <meta property="og:title" content="Pratik Bairagi | Assistant Professor and Study Material">
   <meta property="og:description" content="Free notes and previous year papers for BCA students, from Assistant Professor Pratik Bairagi.">
   <meta property="og:url" content="https://pratik-bairagi.github.io/Pratik-bairagi/">
-  <meta property="og:image" content="https://pratik-bairagi.github.io/Pratik-bairagi/assets/images/asmit.webp">
+  <meta property="og:image" content="https://pratik-bairagi.github.io/Pratik-bairagi/assets/images/asmit.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pratik Bairagi | Assistant Professor and Study Material">
   <meta name="twitter:description" content="Free notes and previous year papers for BCA students.">
-  <meta name="twitter:image" content="https://pratik-bairagi.github.io/Pratik-bairagi/assets/images/asmit.webp">
+  <meta name="twitter:image" content="https://pratik-bairagi.github.io/Pratik-bairagi/assets/images/asmit.png">
 
   <style>
     /* Smooth scrolling between sections (single page) */
@@ -499,6 +499,25 @@
     .hero_cta_bar { display: flex; justify-content: center; padding: 10px 20px 20px; }
     .hero_cta_bar .hero_cta { justify-content: center; margin-top: 0; }
     .hero_cta_bar .hero_cta a { display: inline-block; height: auto; width: auto; line-height: 1.4; }
+
+    /* Hero buttons: stay on top of the animation and keep clear of the circles */
+    .hero_cta_bar { position: relative; z-index: 5; padding: 10px 20px 70px !important; }
+
+    /* Contact buttons */
+    .contact_buttons { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+    .contact_buttons a {
+      display: inline-flex; align-items: center; gap: 12px;
+      min-width: 250px; padding: 13px 26px; border-radius: 30px;
+      color: #fff; text-decoration: none;
+      font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.95rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .contact_buttons a:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0, 0, 0, .25); }
+    .contact_buttons i { font-size: 1.25rem; width: 24px; text-align: center; }
+    .contact_buttons .btn_mail { background: #4285F4; }
+    .contact_buttons .btn_wa { background: #25D366; }
+    .contact_buttons .btn_map { background: #EA4335; }
   </style>
 </head>
 
@@ -881,15 +900,10 @@
       <div class="row">
         
         <div class="contact-info">
-          
-          <div class="contact-info-item" data-aos="fade-right" data-aos-once="true">
-            <div class="contact-info-icon">
-              <i class="fas fa-envelope"></i>
-            </div>
-            <div class="contact-info-content">
-              <h4>Email</h4>
-              <p>pratikbairagi702@gmail.com</p>
-            </div>
+          <div class="contact_buttons" data-aos="fade-right" data-aos-once="true">
+            <a class="btn_mail" href="mailto:pratikbairagi702@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email Me</a>
+            <a class="btn_wa" href="https://wa.me/919057613239" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp</a>
+            <a class="btn_map" href="https://www.google.com/maps/search/?api=1&query=Gangrar%2C+Chittorgarh+312901" target="_blank" rel="noopener"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Gangrar, Chittorgarh</a>
           </div>
         </div>
         
